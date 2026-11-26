@@ -1,0 +1,42 @@
+
+# Environment variables
+.env
+
+# Python virtual environment
+venv/
+.venv/
+
+# Python cache
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Testing and cache
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Generated vector database
+data/vector_db/
+data/vector_db_backup*/
+data/vector_db_backup_*/
+
+# Generated chunks and backups
+data/chunks.json
+data/chunks_backup.json
+data/document_manifest.json
+data/document_manifest_backup*
+
+# Processed documents
+data/processed_documents/
+
+# Temporary files
+*.tmp
+*.log
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Original source PDF documents
+data/source_documents/

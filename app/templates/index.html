@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Smart Campus AI | University Assistant</title>
+
+    <!-- Google Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <div class="app-container">
+
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+
+            <div class="brand">
+                <div class="brand-icon">
+                    <i class="fa-solid fa-graduation-cap"></i>
+                </div>
+
+                <div>
+                    <h2>Smart Campus AI</h2>
+                    <span>University Assistant</span>
+                </div>
+                
+            </div>
+
+            <button class="new-chat-btn" id="newChat">
+                <i class="fa-solid fa-plus"></i>
+                New Conversation
+            </button>
+
+            <!-- Quick Access -->
+            <!-- Quick Access -->
+            <div class="sidebar-section" id="quickAccessSection">
+
+                <div class="quick-access-heading">
+                    <p class="section-title">QUICK ACCESS</p>
+
+                    <button id="toggleQuickAccess" class="toggle-quick-access-btn" aria-expanded="true"
+                        title="Hide Quick Access">
+                        Hide
+                    </button>
+                </div>
+
+                <div id="quickAccessList" class="quick-access-list">
+
+                    <button class="side-link" data-question="Tell me about university admissions">
+                        <i class="fa-solid fa-user-plus"></i>
+                        Admissions
+                    </button>
+
+                    <button class="side-link" data-question="Tell me about courses and syllabus">
+                        <i class="fa-solid fa-book-open"></i>
+                        Courses & Syllabus
+                    </button>
+
+                    <button class="side-link" data-question="Tell me about examination">
+                        <i class="fa-solid fa-file-lines"></i>
+                        Examination
+                    </button>
+
+                    <button class="side-link" data-question="Tell me about fee structure">
+                        <i class="fa-solid fa-wallet"></i>
+                        Fee Structure
+                    </button>
+
+                    <button class="side-link" data-question="Tell me university contact details">
+                        <i class="fa-solid fa-address-card"></i>
+                        Contact Information
+                    </button>
+
+                </div>
+            </div>
+
+
+            <!-- Chat History Section -->
+            <div class="history-section" id="historySection">
+
+                <div class="history-heading">
+
+                    <p class="section-title">CHAT HISTORY</p>
+
+                    <div class="history-actions">
+                        <!-- Clear All button JavaScript se automatically add hoga -->
+                    </div>
+
+                </div>
+
+                <div id="historyList" class="history-list">
+                    <p class="history-message">Loading history...</p>
+                </div>
+
+            </div>
+
+
+            <div class="sidebar-footer">
+                <div class="status-dot"></div>
+                <span>Campus AI Chatbot</span>
+            </div>
+
+        </aside>
+
+
+        <!-- Main Content -->
+        <main class="main-content">
+
+            <!-- Header -->
+            <header class="topbar">
+
+                <button class="menu-btn" id="menuBtn" aria-label="Open sidebar">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+
+                <div class="university-name">
+                    <i class="fa-solid fa-building-columns"></i>
+                    <span>UNIVERSITY OF ALLAHABAD</span>
+                </div>
+
+                <a href="/admin/login" class="admin-login-link">
+                    <i class="fa-solid fa-user-shield"></i>
+                    <span>Admin Login</span>
+                </a>
+
+            </header>
+
+
+            <!-- Chat Area -->
+            <section class="chat-area" id="chatArea">
+
+                <!-- Welcome Screen -->
+                <div class="welcome-screen" id="welcomeScreen">
+
+                    <div class="welcome-icon">
+                        <i class="fa-solid fa-robot"></i>
+                    </div>
+
+                    <span class="welcome-label">YOUR CAMPUS ASSISTANT</span>
+
+                    <h1>
+                        Hello, Student! <br>
+                        How can I help you today?
+                    </h1>
+
+                    <p>
+                        Ask questions about admissions, courses,
+                        examinations, fees and university information.
+                    </p>
+
+                    <!-- Suggestions -->
+                    <div class="suggestions">
+
+                        <button class="suggestion" data-question="Tell me about admission process">
+                            <i class="fa-solid fa-user-plus"></i>
+                            <span>Admission Process</span>
+                        </button>
+
+                        <button class="suggestion" data-question="Where can I find my syllabus?">
+                            <i class="fa-solid fa-book"></i>
+                            <span>Courses & Syllabus</span>
+                        </button>
+
+                        <button class="suggestion" data-question="How can I check examination details?">
+                            <i class="fa-solid fa-calendar-check"></i>
+                            <span>Examination Details</span>
+                        </button>
+
+                        <button class="suggestion" data-question="Tell me about university fees">
+                            <i class="fa-solid fa-indian-rupee-sign"></i>
+                            <span>Fee Information</span>
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Messages -->
+                <div class="messages" id="messages"></div>
+
+            </section>
+
+
+            <!-- Input Area -->
+            <footer class="chat-footer">
+
+                <div class="input-container">
+
+                    <textarea id="userInput" placeholder="Ask anything about your university..." rows="1"></textarea>
+
+                    <button id="sendBtn" class="send-btn" aria-label="Send message">
+                        <i class="fa-solid fa-paper-plane"></i>
+                    </button>
+
+                </div>
+
+                <p class="footer-note">
+                    <i class="fa-solid fa-circle-info"></i>
+                    AI responses may need verification. Check official university notices.
+                </p>
+
+            </footer>
+
+        </main>
+
+    </div>
+
+    <!-- Custom JavaScript -->
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+
+</body>
+
+</html>

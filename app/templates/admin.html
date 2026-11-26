@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Admin Dashboard | Smart Campus AI</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/admin.css') }}">
+</head>
+
+<body>
+
+    <div class="admin-container">
+
+        <!-- Sidebar -->
+        <aside class="admin-sidebar">
+
+            <div class="admin-brand">
+                <h2>Smart Campus AI</h2>
+                <span>Admin Panel</span>
+            </div>
+
+            <nav class="admin-nav">
+                <a href="#" class="active">Dashboard</a>
+                <a href="#faq-management">FAQ Management</a>
+                <a href="#chat-history">Chat History</a>
+                <a href="/">Student Chat</a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <p>University Assistant</p>
+                <span>Admin Dashboard</span>
+
+                <button type="button" id="adminLogoutBtn" class="admin-logout-btn">
+                    Logout
+                </button>
+            </div>
+
+        </aside>
+
+
+        <!-- Main Content -->
+        <main class="admin-main">
+
+            <header class="admin-header">
+                <div>
+                    <h1>Dashboard</h1>
+                    <p>Manage university frequently asked questions.</p>
+                </div>
+
+                <a href="/" class="back-button">Student Chat</a>
+            </header>
+
+
+            <!-- Statistics -->
+            <section class="stats-container">
+
+                <div class="stat-card">
+                    <h3>Total FAQs</h3>
+                    <p id="totalFaqs">0</p>
+                </div>
+
+                <div class="stat-card">
+                    <h3>Active FAQs</h3>
+                    <p id="activeFaqs">0</p>
+                </div>
+
+                <div class="stat-card">
+                    <h3>Inactive FAQs</h3>
+                    <p id="inactiveFaqs">0</p>
+                </div>
+
+            </section>
+
+
+            <!-- FAQ Management -->
+            <section class="faq-section" id="faq-management">
+
+                <div class="section-header">
+                    <div>
+                        <h2>FAQ Management</h2>
+                        <p>Manage all university questions and answers.</p>
+                    </div>
+
+                    <button id="addFaqBtn">
+                        + Add New FAQ
+                    </button>
+                </div>
+
+
+                <!-- Search and Filter -->
+                <div class="faq-controls">
+
+                    <input type="search" id="faqSearch" placeholder="Search FAQs...">
+
+                    <select id="categoryFilter">
+                        <option value="all">All Categories</option>
+                        <option value="Admission">Admission</option>
+                        <option value="Courses">Courses</option>
+                        <option value="Examination">Examination</option>
+                        <option value="Fees">Fees</option>
+                        <option value="Results">Results</option>
+                    </select>
+
+                </div>
+
+
+                <!-- Add FAQ Form -->
+                <div class="faq-form-container" id="faqFormContainer" hidden>
+
+                    <div class="form-header">
+                        <h3 id="faqFormTitle">Add New FAQ</h3>
+
+                        <button type="button" id="closeFaqForm">
+                            Close
+                        </button>
+                    </div>
+
+
+                    <form id="faqForm">
+
+                        <div class="form-group">
+
+                            <label for="faqCategory">Category</label>
+
+                            <select id="faqCategory" required>
+                                <option value="">Select Category</option>
+                                <option value="Admission">Admission</option>
+                                <option value="Courses">Courses</option>
+                                <option value="Examination">Examination</option>
+                                <option value="Fees">Fees</option>
+                                <option value="Results">Results</option>
+                            </select>
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label for="faqQuestion">Question</label>
+
+                            <input type="text" id="faqQuestion" placeholder="Enter FAQ question" required>
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label for="faqAnswer">Answer</label>
+
+                            <textarea id="faqAnswer" rows="4" placeholder="Enter FAQ answer" required></textarea>
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label for="faqKeywords">Keywords</label>
+
+                            <input type="text" id="faqKeywords" placeholder="admission, apply, application">
+
+                        </div>
+
+
+                        <div class="form-actions">
+
+                            <button type="submit" id="saveFaqBtn">
+                                Save FAQ
+                            </button>
+
+                            <button type="reset" id="resetFaqBtn">
+                                Reset
+                            </button>
+
+                        </div>
+
+                    </form>
+
+                </div>
+
+
+                <!-- FAQ Table -->
+                <div class="table-container">
+
+                    <table>
+
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Category</th>
+                                <th>Question</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="faqTableBody">
+                            <!-- FAQs will load here using JavaScript -->
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </section>
+
+            <!-- Chat History -->
+            <section class="faq-section chat-history-section" id="chat-history">
+            
+                <div class="section-header">
+                    <div>
+                        <h2>Chat History</h2>
+                        <p>View and manage student conversations.</p>
+                    </div>
+            
+                    <button type="button" id="clearChatHistoryBtn">
+                        Clear All History
+                    </button>
+                </div>
+            
+                <!-- Chat History Statistics -->
+                <div class="chat-history-info">
+                    <p>Total Conversations: <strong id="totalChats">0</strong></p>
+                </div>
+            
+                <!-- Search -->
+                <div class="faq-controls">
+                    <input type="search" id="chatHistorySearch" placeholder="Search student questions...">
+                </div>
+            
+                <!-- Chat History Table -->
+                <div class="table-container">
+            
+                    <table>
+            
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Student Question</th>
+                                <th>AI Response</th>
+                                <th>Date</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+            
+                        <tbody id="chatHistoryTableBody">
+                            <tr>
+                                <td colspan="5">Loading chat history...</td>
+                            </tr>
+                        </tbody>
+            
+                    </table>
+            
+                </div>
+            
+            </section>
+
+        </main>
+
+    </div>
+
+
+    <!-- JavaScript -->
+    <script src="{{ url_for('static', filename='js/admin.js') }}"></script>
+
+</body>
+
+</html>
